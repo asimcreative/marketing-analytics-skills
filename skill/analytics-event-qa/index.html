@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics Event QA: Test That Tracking Fires Correctly: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Tests that analytics events fire once, at the right moment, with the right properties, before and after a release, using the browser network panel, the tag...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/analytics-event-qa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="Analytics Event QA: Test That Tracking Fires Correctly: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Tests that analytics events fire once, at the right moment, with the right properties, before and after a release, using the browser network panel, the tag manager preview, the tool's debug view and...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/analytics-event-qa/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Analytics Event QA: Test That Tracking Fires Correctly","name":"Analytics Event QA: Test That Tracking Fires Correctly","description":"Tests that analytics events fire once, at the right moment, with the right properties, before and after a release, using the browser network panel, the tag manager preview, the tool's debug view and a written test script with expected results. Use when someone asks \"is my tracking working\", \"events not showing up\", \"conversions doubled\", \"purchase event firing twice\", \"QA our analytics\", \"test GA4 events\", \"check the tag manager setup\", \"debug analytics tracking\", or has just shipped tracking changes.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/analytics-event-qa/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"analytics event qa, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/analytics-event-qa/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"Analytics Event QA: Test That Tracking Fires Correctly","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/analytics-event-qa/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / Analytics Event QA: Test That Tracking Fires Correctly</nav>
+<h1>Analytics Event QA: Test That Tracking Fires Correctly</h1>
+<p>Tests that analytics events fire once, at the right moment, with the right properties, before and after a release, using the browser network panel, the tag manager preview, the tool's debug view and a written test script with expected results. Use when someone asks &quot;is my tracking working&quot;, &quot;events not showing up&quot;, &quot;conversions doubled&quot;, &quot;purchase event firing twice&quot;, &quot;QA our analytics&quot;, &quot;test GA4 events&quot;, &quot;check the tag manager setup&quot;, &quot;debug analytics tracking&quot;, or has just shipped tracking changes.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/analytics-event-qa/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Most bad marketing data is not caused by a wrong analysis. It is caused by an event that fires twice, fires on page load instead of on success, or carries an empty value. This skill tests tracking the way a careful QA engineer tests a feature: with a script, expected results, and evidence.</p>
+<h2 id="what-to-have-before-testing">What to have before testing</h2>
+<ul><li>The tracking plan, or at least the list of events that should exist, with triggers and properties. If there is none, write a short one with the user first; testing against memory misses things.</li><li>A test environment or a way to mark test traffic (a test user ID, an internal IP filter, a debug flag). Testing in production without a filter adds fake conversions to real reports.</li><li>Access to the tool's live or debug view, and to the browser developer tools.</li><li>For mobile apps: a debug build and the platform's way to view outgoing analytics calls.</li></ul>
+<h2 id="three-places-to-look">Three places to look</h2>
+<p>Check each event in all three, because each can lie on its own.</p>
+<ol><li><strong>The network request.</strong> In the browser developer tools, open the network panel, filter by the analytics domain or collection endpoint, and perform the action. Confirm one request per action, and read the payload: event name, each property, and the IDs.</li><li><strong>The tag manager preview,</strong> if one is used. It shows which trigger fired which tag, and why other tags did not. This is where duplicate firing usually shows up.</li><li><strong>The analytics debug or real-time view.</strong> Confirms the tool received and parsed the event. Some tools process data with a delay, so standard reports can lag for hours; do not treat an empty standard report as proof of failure on the same day.</li></ol>
+<h2 id="test-script">Test script</h2>
+<p>Write one row per case, including the unhappy paths.</p>
+<pre><code class="language-text">#  | steps                                         | expected event       | expected properties                  | result | evidence
+1  | open /signup, focus email field               | signup_started       | method=email                         |        |
+2  | submit form with valid data                   | signup_completed x1  | method=email, plan_name=free         |        |
+3  | submit with taken email                       | signup_failed        | error_code=email_taken               |        |
+4  | refresh the thank-you page                    | no new signup event  |                                      |        |
+5  | press back, then forward                      | no new signup event  |                                      |        |
+6  | complete purchase with test card              | purchase x1          | value, currency, transaction_id      |        |
+7  | decline consent, repeat case 2                | per consent rules    | as the privacy owner specified       |        |</code></pre>
+<p>Cases 4 and 5 catch the most common revenue bug: a purchase event placed on the confirmation page, which fires every time the page loads.</p>
+<h2 id="what-to-check-in-each-event">What to check in each event</h2>
+<ul><li><strong>Count.</strong> Exactly one per action. Two requests a few milliseconds apart usually means two tags or two code paths.</li><li><strong>Timing.</strong> Fires on success, not on click. A form click that fails validation should not send <code>completed</code>.</li><li><strong>Names.</strong> Exact match to the plan, including case. <code>Signup_Completed</code> and <code>signup_completed</code> are two events.</li><li><strong>Values.</strong> No <code>undefined</code>, <code>null</code>, <code>[object Object]</code> or empty strings. Numbers are numbers, not strings with currency symbols.</li><li><strong>Money.</strong> Value and currency present; value in the unit the plan says (a value of 4990 where 49.90 was expected inflates revenue a hundred times); tax and shipping handled as the plan says; a test order of a known amount shows that exact amount.</li><li><strong>IDs.</strong> A transaction or order ID on purchase events, so the tool or the warehouse can drop duplicates.</li><li><strong>Personal data.</strong> No email, phone, name or address in URLs, page titles or properties. Search the payload for &quot;@&quot; and for its encoded form &quot;%40&quot; as a quick check, and look at the page URL and referrer that the tool sends with every hit, because form fields sent by GET end up there.</li><li><strong>Consent.</strong> Behaviour before and after the consent choice matches what the user's privacy owner decided. The rules differ by country; the agent checks the behaviour against the user's written policy, not against its own legal opinion.</li></ul>
+<h2 id="after-release">After release</h2>
+<p>Repeat the key cases in production with test traffic marked. Then, a day or two later, compare the new event counts to a related number the business already trusts, such as orders in the shop admin or signups in the database. A gap of a few percent can be normal (ad blockers, consent refusals); a gap of half or a doubling means a bug. Ask the user what gap they consider acceptable and write it down.</p>
+<h2 id="reporting-results">Reporting results</h2>
+<p>Fill the result and evidence columns (screenshot names, payload snippets with personal data removed). List failures first, each with the event, what happened, what was expected, and the likely cause. The agent may suggest fixes to tags or code, but it does not publish a tag manager container, change analytics settings or merge code without the user's OK.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill analytics-event-qa</code></pre><p>Or copy the <code>skills/analytics-event-qa</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#what-to-have-before-testing">What to have before testing</a></li><li><a href="#three-places-to-look">Three places to look</a></li><li><a href="#test-script">Test script</a></li><li><a href="#what-to-check-in-each-event">What to check in each event</a></li><li><a href="#after-release">After release</a></li><li><a href="#reporting-results">Reporting results</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../ad-conversion-tracking-setup/">Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../cohort-retention-analysis/">Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../data-discrepancy-reconciliation/">Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</a></li><li><a href="../funnel-analysis/">Conversion Funnel Analysis: Find Where Users Drop Off</a></li><li><a href="../incrementality-test-design/">Incrementality Testing: Holdout and Geo Lift Test Design</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../traffic-anomaly-investigation/">Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</a></li><li><a href="../utm-link-builder/">UTM Link Builder and UTM Naming Convention</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

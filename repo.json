@@ -1,0 +1,84 @@
+{
+  "name": "marketing-analytics-skills",
+  "title": "Marketing Analytics Skills",
+  "headline": "marketing analytics, from UTM links and tracking plans to attribution, A/B tests and dashboards people read",
+  "description": "Marketing analytics agent skills: UTM, tracking, attribution, A/B test",
+  "intro": "Marketing Analytics Skills is a free, open-source collection of 17 agent skills for marketing analytics: UTM link building, tracking plans, analytics event QA, ad conversion tracking, funnel and cohort analysis, attribution models, A/B test significance, incrementality tests, marketing mix models and marketing dashboards. Each skill is a SKILL.md file that teaches an AI agent one real analytics job, step by step, with the checks an experienced marketing analyst would run. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.",
+  "audience": "For marketers, growth leads, founders, agency staff and analysts who own marketing numbers and need them to be right. You get a tracking plan template, a UTM convention, event QA scripts, funnel and cohort methods, honest notes on what attribution can and cannot say, test designs that measure real lift, and dashboard and report layouts that busy managers actually read. The skills work with any analytics or ad tool, and the agent asks before it changes tags, settings, campaigns or budgets.",
+  "accent": "#2e2a6b",
+  "category": "productivity",
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "marketing-analytics",
+    "web-analytics",
+    "google-analytics",
+    "utm",
+    "tracking-plan",
+    "attribution",
+    "conversion-tracking",
+    "funnel-analysis",
+    "ab-testing",
+    "incrementality",
+    "cohort-analysis",
+    "marketing-mix-modeling",
+    "marketing-dashboard",
+    "growth-marketing",
+    "digital-marketing"
+  ],
+  "tryFirst": [
+    {
+      "problem": "Our campaigns show up as direct or unassigned and nobody tags links the same way",
+      "skill": "utm-link-builder"
+    },
+    {
+      "problem": "We need a list of events to track before the developers start",
+      "skill": "tracking-plan-writer"
+    },
+    {
+      "problem": "Facebook and Google Ads both claim more sales than we actually had",
+      "skill": "data-discrepancy-reconciliation"
+    },
+    {
+      "problem": "Our A/B test shows 3.4% vs 3%, is that significant or just luck?",
+      "skill": "ab-test-readout"
+    },
+    {
+      "problem": "Is this channel really bringing sales, or would we get them anyway?",
+      "skill": "incrementality-test-design"
+    },
+    {
+      "problem": "Traffic dropped overnight and the boss wants to know why",
+      "skill": "traffic-anomaly-investigation"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a tracking plan in analytics?",
+      "a": "A tracking plan is a shared document that lists every analytics event, the exact moment it fires, its properties and allowed values, and the business question it answers. It keeps web, app and server tracking consistent and gives QA something to test against."
+    },
+    {
+      "q": "What should I put in utm_medium?",
+      "a": "Use a short fixed list of channel types such as email, social, paid_social, cpc, display, affiliate and referral, all lowercase. Check them against your analytics tool's channel grouping rules, or visits can land in an unassigned or other bucket."
+    },
+    {
+      "q": "Why do ad platforms report more conversions than my shop?",
+      "a": "Each platform counts the conversions it can link to its own ads, using its own window and often counting ad views, so two platforms can claim the same order. Browser and server events that are not deduplicated can also double counts. Use your own order records for the total."
+    },
+    {
+      "q": "Is last-click attribution wrong?",
+      "a": "It is not wrong, but it answers a narrow question: which tracked touch came last. It favours channels that close, such as brand search and email, and ignores touches tracking never saw. To learn whether a channel causes extra sales, run an incrementality test."
+    },
+    {
+      "q": "What is the difference between ROAS and ROI?",
+      "a": "ROAS is attributed revenue divided by ad spend. ROI is the gross profit the activity brought minus its cost, divided by that cost, so it needs your margin. At a 30% margin, a ROAS of 3 still loses money, because break-even ROAS is 1 divided by the margin, about 3.33."
+    },
+    {
+      "q": "How long should an A/B test run?",
+      "a": "Set the length before launch from a sample size calculation, and cover at least one full week, preferably two, so weekday patterns balance. Do not stop the moment the result looks significant, because repeated peeking raises the chance of a false winner."
+    }
+  ]
+}

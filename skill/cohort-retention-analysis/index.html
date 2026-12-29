@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Groups customers by when and through which channel or campaign they were acquired, then tracks retention, repeat purchase and gross profit per cohort over...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/cohort-retention-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Groups customers by when and through which channel or campaign they were acquired, then tracks retention, repeat purchase and gross profit per cohort over time, so channel quality is judged on what...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/cohort-retention-analysis/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback","name":"Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback","description":"Groups customers by when and through which channel or campaign they were acquired, then tracks retention, repeat purchase and gross profit per cohort over time, so channel quality is judged on what customers do after the first sale and on CAC payback. Use when someone asks \"which channel brings customers who stay\", \"cohort analysis\", \"retention by acquisition source\", \"are discount customers worse\", \"LTV by channel\", \"CAC payback by channel\", or wants to judge campaigns on more than first-order cost.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/cohort-retention-analysis/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"cohort retention analysis, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/cohort-retention-analysis/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/cohort-retention-analysis/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</nav>
+<h1>Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</h1>
+<p>Groups customers by when and through which channel or campaign they were acquired, then tracks retention, repeat purchase and gross profit per cohort over time, so channel quality is judged on what customers do after the first sale and on CAC payback. Use when someone asks &quot;which channel brings customers who stay&quot;, &quot;cohort analysis&quot;, &quot;retention by acquisition source&quot;, &quot;are discount customers worse&quot;, &quot;LTV by channel&quot;, &quot;CAC payback by channel&quot;, or wants to judge campaigns on more than first-order cost.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/cohort-retention-analysis/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A channel that brings cheap first orders can still be a poor channel if those customers never come back. Cohort analysis groups customers who started at the same time, or through the same source, and follows them forward. It is the honest way to compare acquisition quality, and it is easy to get wrong in ways that flatter the newest cohorts.</p>
+<h2 id="define-the-cohort-and-the-outcome">Define the cohort and the outcome</h2>
+<p>Agree each of these with the user and write it at the top of the analysis.</p>
+<ul><li><strong>Cohort key.</strong> Usually the month of first purchase or signup. Optionally split by acquisition channel, campaign, first product or first-order discount.</li><li><strong>Where acquisition source comes from.</strong> The first-touch or last-touch channel recorded at signup, a self-reported answer, or the campaign code used. Each gives a different picture; say which.</li><li><strong>Outcome.</strong> One of: still active (subscription), made another purchase, cumulative revenue, cumulative gross profit. Gross profit is the best basis for spending decisions if finance can supply margins.</li><li><strong>Period.</strong> Week or month since the cohort started. Period 0 is the start.</li><li><strong>Active rule.</strong> For subscriptions, &quot;paid in this period&quot;. For shops, &quot;ordered at least once in this period&quot; or &quot;ordered at least once by this period&quot; (cumulative). These curves look very different. Pick one.</li></ul>
+<h2 id="build-the-table">Build the table</h2>
+<p>Rows are cohorts, columns are periods since start, cells are the share of the starting customers who meet the outcome rule, or the average revenue per starting customer.</p>
+<pre><code class="language-text">Hypothetical: share of customers who ordered again by month N (cumulative)
+cohort     start   M1     M2     M3     M6
+2026-01     800   12%    18%    22%    29%
+2026-02     760   11%    17%    21%     -
+2026-03     900    9%    14%     -      -</code></pre>
+<p>The blanks are not zeros. Those cohorts are too young. Averaging the columns without handling blanks makes recent periods look better or worse depending on mix.</p>
+<h2 id="split-by-channel">Split by channel</h2>
+<p>Repeat the table with the cohort split by acquisition channel. Then compare at a fixed age, for example &quot;share who reordered by month 3&quot; or &quot;gross profit per customer by month 6&quot;. Put acquisition cost next to it:</p>
+<pre><code class="language-text">Hypothetical, month-6 view
+channel        customers   CAC    gross profit per customer by M6
+paid social        420      55               48
+search             380      70               92
+referral           150      20               85
+discount site      300      30               22</code></pre>
+<p>Here paid social looks cheap on CAC (55) but has earned only 48 of gross profit per customer by month 6, so it has not paid back; the discount site is further behind (30 against 22). Search costs more (70) and has paid back (92). Referral pays back fastest, but on the smallest count. Small channels need care: 150 customers can swing a lot from one month to the next. Show counts and avoid ranking channels whose difference is within normal variation.</p>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Survivor bias in &quot;average customer value&quot;.</strong> Averaging only customers who are still active ignores those who left. Always divide by the starting count.</li><li><strong>Mixing calendar months and cohort age.</strong> A spike in December lifts every cohort's cell for that calendar month, at a different age for each. Read diagonals to see calendar effects.</li><li><strong>Changing channel definitions.</strong> If the tracking or UTM convention changed mid-year, older cohorts may be assigned differently. Note the date.</li><li><strong>Refunds and chargebacks.</strong> Remove them from revenue or the early months look too good.</li><li><strong>Discount cohorts.</strong> Customers acquired with a big first-order discount often behave differently. Split by first-order discount when the business uses heavy promotions.</li><li><strong>Projected LTV.</strong> If the user wants lifetime value beyond the observed months, any projection is an estimate based on assumptions. Show the observed part and the projected part separately, and state the assumption.</li></ul>
+<h2 id="reading-the-result">Reading the result</h2>
+<p>Answer in this order: which channels produce customers who return or pay back, by when, at what acquisition cost, and how confident we are given the counts. Then suggest decisions as options, not orders: shift some budget, change the offer used to acquire, or keep collecting data for two more months before deciding.</p>
+<h2 id="data-and-permission">Data and permission</h2>
+<p>Cohort work usually needs customer-level data from the billing system or the data warehouse. Ask the user for an export with internal IDs only, not names or emails. The agent reads and analyses; it does not write back to the customer database, create audiences in ad platforms or move budget without the user's OK.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill cohort-retention-analysis</code></pre><p>Or copy the <code>skills/cohort-retention-analysis</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#define-the-cohort-and-the-outcome">Define the cohort and the outcome</a></li><li><a href="#build-the-table">Build the table</a></li><li><a href="#split-by-channel">Split by channel</a></li><li><a href="#traps">Traps</a></li><li><a href="#reading-the-result">Reading the result</a></li><li><a href="#data-and-permission">Data and permission</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../ad-conversion-tracking-setup/">Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</a></li><li><a href="../analytics-event-qa/">Analytics Event QA: Test That Tracking Fires Correctly</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../data-discrepancy-reconciliation/">Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</a></li><li><a href="../funnel-analysis/">Conversion Funnel Analysis: Find Where Users Drop Off</a></li><li><a href="../incrementality-test-design/">Incrementality Testing: Holdout and Geo Lift Test Design</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../traffic-anomaly-investigation/">Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</a></li><li><a href="../utm-link-builder/">UTM Link Builder and UTM Naming Convention</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

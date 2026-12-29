@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversion Funnel Analysis: Find Where Users Drop Off: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Defines a conversion funnel with exact steps, counting unit and time window, computes step and overall conversion rates, and finds where and for whom people...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/funnel-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="Conversion Funnel Analysis: Find Where Users Drop Off: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Defines a conversion funnel with exact steps, counting unit and time window, computes step and overall conversion rates, and finds where and for whom people drop off without mistaking noise, traffic...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/funnel-analysis/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Conversion Funnel Analysis: Find Where Users Drop Off","name":"Conversion Funnel Analysis: Find Where Users Drop Off","description":"Defines a conversion funnel with exact steps, counting unit and time window, computes step and overall conversion rates, and finds where and for whom people drop off without mistaking noise, traffic mix or tracking gaps for real change. Use when someone asks \"where are we losing users\", \"build a signup funnel\", \"checkout drop-off\", \"why is conversion rate down\", \"funnel report\", \"funnel drop-off analysis\", or wants to compare conversion by channel, device or campaign.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/funnel-analysis/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"funnel analysis, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/funnel-analysis/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"Conversion Funnel Analysis: Find Where Users Drop Off","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/funnel-analysis/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / Conversion Funnel Analysis: Find Where Users Drop Off</nav>
+<h1>Conversion Funnel Analysis: Find Where Users Drop Off</h1>
+<p>Defines a conversion funnel with exact steps, counting unit and time window, computes step and overall conversion rates, and finds where and for whom people drop off without mistaking noise, traffic mix or tracking gaps for real change. Use when someone asks &quot;where are we losing users&quot;, &quot;build a signup funnel&quot;, &quot;checkout drop-off&quot;, &quot;why is conversion rate down&quot;, &quot;funnel report&quot;, &quot;funnel drop-off analysis&quot;, or wants to compare conversion by channel, device or campaign.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/funnel-analysis/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A funnel is a sequence of steps a person takes toward a goal, with a count at each step. It looks simple, and that is why it is so often wrong. The same data can show 4% or 12% conversion depending on whether you count sessions or people, and how long you let them take. This skill fixes those choices first, then reads the funnel.</p>
+<h2 id="decide-the-definition-before-looking-at-numbers">Decide the definition before looking at numbers</h2>
+<p>Ask the user and write down each choice. Change none of them after seeing results.</p>
+<ul><li><strong>Goal.</strong> One end event, such as <code>trial_started</code> or <code>purchase</code>.</li><li><strong>Steps.</strong> Three to six events, in order. Each must be a real event in the data, not a page you assume people see.</li><li><strong>Unit.</strong> People (users) or sessions. For a decision that takes days, such as a B2B trial, count people. For a single-visit checkout, sessions can be fine.</li><li><strong>Order.</strong> Strict (steps must happen in this order) or loose (each step happened at some point). Strict is usually right; loose hides loops.</li><li><strong>Window.</strong> How long a person has from step one to the goal: 30 minutes, 1 day, 7 days, 30 days. Pick from how long the decision really takes, not from the tool's default.</li><li><strong>Entry.</strong> Who counts at step one. &quot;All visitors&quot; and &quot;visitors who reached the product page&quot; answer different questions.</li><li><strong>Exclusions.</strong> Internal staff, test accounts, bots, existing customers if the funnel is for new ones.</li></ul>
+<h2 id="compute-it">Compute it</h2>
+<p>For each step, record the count, conversion from the previous step, and conversion from step one.</p>
+<pre><code class="language-text">step                count   from previous   from start
+product_viewed      20,000        -           100%
+add_to_cart          3,000      15.0%          15.0%
+checkout_started     1,800      60.0%           9.0%
+payment_submitted    1,100      61.1%           5.5%
+purchase             1,000      90.9%           5.0%</code></pre>
+<p>All numbers here are hypothetical. Read the largest absolute loss, not only the lowest rate: product to cart loses 17,000 people at 15%, while payment to purchase loses 100 at 90.9%. The 100 may still be worth fixing first if they are failed payments, since those people had already decided to buy.</p>
+<h2 id="is-a-change-real">Is a change real?</h2>
+<p>Before saying &quot;conversion dropped&quot;, check:</p>
+<ol><li><strong>Volume.</strong> Small counts swing a lot. A step with 40 people that moves from 50% to 40% is four people. Show counts next to every rate.</li><li><strong>Tracking.</strong> Did any event in the funnel change, break or get renamed in the period? Compare each step's raw count to a trusted source (orders in the shop admin, signups in the database). A sudden drop to near zero at one step is almost always a tracking issue.</li><li><strong>Mix.</strong> Did traffic sources shift? A big cheap campaign brings many visitors who convert less, so the overall rate falls while every channel is stable. Split by channel before blaming the page.</li><li><strong>Calendar.</strong> Compare with the same weekday pattern and season. A window that ends on a holiday is not comparable to an ordinary week.</li><li><strong>Incomplete windows.</strong> A 7-day window applied to people who arrived yesterday has not finished. Exclude cohorts whose window is still open, or say clearly that recent numbers will rise.</li></ol>
+<h2 id="break-it-down">Break it down</h2>
+<p>Split the funnel by one dimension at a time: device, channel, new versus returning, country, landing page, plan. Look for the segment where one step is far below the others. Keep the segment big enough to mean something; ask the user what minimum count they will accept, and grey out segments below it.</p>
+<h2 id="turn-drop-off-into-causes">Turn drop-off into causes</h2>
+<p>The funnel says where people leave, not why. For the step with the biggest problem, suggest ways to learn why:</p>
+<ul><li>Watch a sample of session recordings, if the user has them and consent allows.</li><li>Look at error events at that step (<code>payment_failed</code>, form validation errors).</li><li>Run a short on-page question for people who leave.</li><li>Test the step on a real phone on a slow connection.</li></ul>
+<p>Then write a hypothesis the user can test: &quot;Mobile users drop at shipping because the cost appears only at this step.&quot;</p>
+<h2 id="report">Report</h2>
+<p>Lead with the one finding that matters, then the table, then the breakdown that supports it, then data caveats. State the definition choices at the bottom so the next reader can reproduce the numbers. The agent does not change the site or launch tests on its own; it recommends and waits for the user's decision.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill funnel-analysis</code></pre><p>Or copy the <code>skills/funnel-analysis</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#decide-the-definition-before-looking-at-numbers">Decide the definition before looking at numbers</a></li><li><a href="#compute-it">Compute it</a></li><li><a href="#is-a-change-real">Is a change real?</a></li><li><a href="#break-it-down">Break it down</a></li><li><a href="#turn-drop-off-into-causes">Turn drop-off into causes</a></li><li><a href="#report">Report</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../ad-conversion-tracking-setup/">Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</a></li><li><a href="../analytics-event-qa/">Analytics Event QA: Test That Tracking Fires Correctly</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../cohort-retention-analysis/">Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../data-discrepancy-reconciliation/">Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</a></li><li><a href="../incrementality-test-design/">Incrementality Testing: Holdout and Geo Lift Test Design</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../traffic-anomaly-investigation/">Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</a></li><li><a href="../utm-link-builder/">UTM Link Builder and UTM Naming Convention</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

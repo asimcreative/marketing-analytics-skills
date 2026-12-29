@@ -1,0 +1,22 @@
+{
+  "name": "marketing-analytics-skills",
+  "version": "1.0.0",
+  "description": "Marketing analytics, from UTM links and tracking plans to attribution, A/B tests and dashboards people read. 17 skills.",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "homepage": "https://asimcreative.github.io/marketing-analytics-skills/",
+  "repository": "https://github.com/asimcreative/marketing-analytics-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "marketing-analytics",
+    "web-analytics",
+    "google-analytics"
+  ]
+}

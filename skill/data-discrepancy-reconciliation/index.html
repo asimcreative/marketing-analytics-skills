@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Explains and sizes the gaps between ad platform numbers, the analytics tool, and the business's own orders or CRM, by matching definitions, windows, time...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/data-discrepancy-reconciliation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Explains and sizes the gaps between ad platform numbers, the analytics tool, and the business's own orders or CRM, by matching definitions, windows, time zones, revenue rules and tracking coverage...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/data-discrepancy-reconciliation/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders","name":"Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders","description":"Explains and sizes the gaps between ad platform numbers, the analytics tool, and the business's own orders or CRM, by matching definitions, windows, time zones, revenue rules and tracking coverage step by step, then writes which source to use for what. Use when someone asks \"why don't ad clicks match sessions\", \"analytics shows fewer purchases than the shop\", \"Meta and Google both claim the sale\", \"numbers don't match\", \"GA4 vs Shopify revenue difference\", \"reconcile marketing data\", or is asked to defend a number in a meeting.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/data-discrepancy-reconciliation/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"data discrepancy reconciliation, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/data-discrepancy-reconciliation/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/data-discrepancy-reconciliation/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</nav>
+<h1>Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</h1>
+<p>Explains and sizes the gaps between ad platform numbers, the analytics tool, and the business's own orders or CRM, by matching definitions, windows, time zones, revenue rules and tracking coverage step by step, then writes which source to use for what. Use when someone asks &quot;why don't ad clicks match sessions&quot;, &quot;analytics shows fewer purchases than the shop&quot;, &quot;Meta and Google both claim the sale&quot;, &quot;numbers don't match&quot;, &quot;GA4 vs Shopify revenue difference&quot;, &quot;reconcile marketing data&quot;, or is asked to defend a number in a meeting.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/data-discrepancy-reconciliation/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Three systems almost never agree: the ad platform, the analytics tool and the order or CRM database. Some gap is normal because they measure different things. The job is to explain the gap, size each cause, and find the part that is a real bug. This skill works through the causes in the order that usually explains the most.</p>
+<h2 id="pin-down-the-comparison">Pin down the comparison</h2>
+<p>Write the two numbers being compared, exactly:</p>
+<pre><code class="language-text">Number A: &quot;Purchases&quot;, ad platform X, campaign set Y, 1 to 30 June, as reported in the platform UI
+Number B: &quot;purchase&quot; event count, analytics tool, source = X, same dates, report Z
+Number C: orders in shop admin, same dates, excluding cancelled and test orders</code></pre>
+<p>Most disputes end here, because the two people were looking at different date ranges, filters or metrics.</p>
+<h2 id="causes-in-the-order-to-check">Causes, in the order to check</h2>
+<p><strong>1. Different things counted.</strong> Clicks are not sessions; a click can fail to load the page, and one session can contain many clicks. Platform &quot;conversions&quot; may include views, several conversion actions or every repeat purchase. Analytics may count events, not orders. For revenue, check what each source includes: tax, shipping, discounts, refunds, and which currency and exchange rate. A shop total with tax and an analytics total without it can differ by the tax rate alone.</p>
+<p><strong>2. Time zone and date rules.</strong> The ad account, analytics property and shop may each use a different time zone. The platform may assign a conversion to the date of the click, while the shop uses the order date. Align both before comparing.</p>
+<p><strong>3. Attribution window and model.</strong> The platform counts conversions within its window after a click or view on its own ads. Analytics shares credit by its own model. The shop does not attribute at all.</p>
+<p><strong>4. Tracking coverage.</strong> Consent refusals, blockers, browsers limiting cookies, slow pages closed before the tag loads, and in-app browsers. These reduce analytics counts relative to server records.</p>
+<p><strong>5. Lost parameters.</strong> Redirects that drop UTMs or click IDs make paid visits appear as direct or referral in analytics.</p>
+<p><strong>6. Duplicates.</strong> Purchase tags on a confirmation page that reloads, browser and server events not deduplicated, two tags for the same event. These raise counts.</p>
+<p><strong>7. Bots and invalid clicks.</strong> Platforms filter invalid clicks, often after the fact. Analytics tools filter known bots. Each filters differently.</p>
+<p><strong>8. Late data.</strong> Platforms and analytics can restate recent days for some time. Compare closed periods, not yesterday.</p>
+<h2 id="size-each-cause">Size each cause</h2>
+<p>Build a bridge from one number to the other:</p>
+<pre><code class="language-text">Hypothetical bridge: shop orders to analytics purchases, June
+Shop orders (excl. cancelled, test)                 1,000
+- orders placed by phone or in store                  -60
+- visitors who declined analytics consent (est.)     -110   (method: &lt;how estimated&gt;)
+- payment confirmation page closed early (est.)       -20
++ duplicate purchase events on page reload            +35
+= expected analytics purchases                        845
+Actual analytics purchases                            838
+Unexplained                                            -7</code></pre>
+<p>Every estimate needs a stated method. If a cause cannot be estimated, list it as unexplained rather than inventing a figure. An unexplained gap of a few percent is common; a large or growing one points to a bug worth finding.</p>
+<h2 id="finding-the-bug">Finding the bug</h2>
+<ul><li>Plot the daily ratio between the two sources. A sudden step marks the day something changed; check releases, tag manager publishes and consent banner changes on that day.</li><li>Split the ratio by device, browser and country. A gap on one browser or one app's in-app browser points to a technical cause.</li><li>Match individual records when possible: export order IDs from the shop and transaction IDs from analytics, and look at which orders are missing or doubled.</li></ul>
+<h2 id="decide-which-source-to-use-for-what">Decide which source to use for what</h2>
+<p>Write this down with the user so the argument does not return:</p>
+<ul><li>Total orders and revenue: the shop or billing system.</li><li>Channel mix and on-site behaviour: the analytics tool, with its coverage noted.</li><li>Optimisation inside one ad platform: that platform's numbers, understood as its own view.</li><li>Budget decisions across channels: a neutral source plus tests, not a sum of platform claims.</li></ul>
+<h2 id="ask-before-acting">Ask before acting</h2>
+<p>The agent can investigate read-only. Fixing the cause may mean editing tags, redirects or ad settings; the agent proposes the change and waits for the user's OK before touching any of them.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill data-discrepancy-reconciliation</code></pre><p>Or copy the <code>skills/data-discrepancy-reconciliation</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#pin-down-the-comparison">Pin down the comparison</a></li><li><a href="#causes-in-the-order-to-check">Causes, in the order to check</a></li><li><a href="#size-each-cause">Size each cause</a></li><li><a href="#finding-the-bug">Finding the bug</a></li><li><a href="#decide-which-source-to-use-for-what">Decide which source to use for what</a></li><li><a href="#ask-before-acting">Ask before acting</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../ad-conversion-tracking-setup/">Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</a></li><li><a href="../analytics-event-qa/">Analytics Event QA: Test That Tracking Fires Correctly</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../cohort-retention-analysis/">Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../funnel-analysis/">Conversion Funnel Analysis: Find Where Users Drop Off</a></li><li><a href="../incrementality-test-design/">Incrementality Testing: Holdout and Geo Lift Test Design</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../traffic-anomaly-investigation/">Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</a></li><li><a href="../utm-link-builder/">UTM Link Builder and UTM Naming Convention</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Investigates a sudden drop or spike in website traffic, leads or conversions by ruling out tracking breaks, bots and calendar effects first, then narrowing...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/traffic-anomaly-investigation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Investigates a sudden drop or spike in website traffic, leads or conversions by ruling out tracking breaks, bots and calendar effects first, then narrowing by channel, landing page, device and...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/traffic-anomaly-investigation/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall","name":"Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall","description":"Investigates a sudden drop or spike in website traffic, leads or conversions by ruling out tracking breaks, bots and calendar effects first, then narrowing by channel, landing page, device and country until the cause is found, with a short incident note at the end. Use when someone says \"traffic dropped overnight\", \"conversions fell to zero\", \"huge spike in direct traffic\", \"bot traffic spike\", \"leads are down this week\", \"what happened to our organic traffic\", \"sudden drop in GA4 sessions\", or is asked to explain a sudden change.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/traffic-anomaly-investigation/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"traffic anomaly investigation, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/traffic-anomaly-investigation/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/traffic-anomaly-investigation/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</nav>
+<h1>Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</h1>
+<p>Investigates a sudden drop or spike in website traffic, leads or conversions by ruling out tracking breaks, bots and calendar effects first, then narrowing by channel, landing page, device and country until the cause is found, with a short incident note at the end. Use when someone says &quot;traffic dropped overnight&quot;, &quot;conversions fell to zero&quot;, &quot;huge spike in direct traffic&quot;, &quot;bot traffic spike&quot;, &quot;leads are down this week&quot;, &quot;what happened to our organic traffic&quot;, &quot;sudden drop in GA4 sessions&quot;, or is asked to explain a sudden change.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/traffic-anomaly-investigation/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>When a key number jumps or falls, people want a cause within the hour. The fastest route is to rule out the boring explanations first: broken tracking, bots and the calendar are common causes and quick to check. This skill works like an incident review: confirm, narrow, find the cause, write it down.</p>
+<h2 id="confirm-the-change-is-real">Confirm the change is real</h2>
+<ol><li><strong>Same metric, same filters.</strong> Re-pull the number with the exact report and filters, and the comparison period. Many &quot;drops&quot; are a changed date range or an added filter.</li><li><strong>Compare with a second source.</strong> If analytics sessions fell 40%, did orders in the shop, signups in the database, or server request logs fall too? If the business records are steady, the problem is in measurement, not in traffic.</li><li><strong>Check data freshness.</strong> Recent hours or days may not be processed yet in the analytics tool.</li><li><strong>Check the calendar.</strong> Holidays, a long weekend, the end of a sale, a time change, school terms. Compare with the same period last year as well as last week.</li></ol>
+<h2 id="rule-out-tracking-breaks">Rule out tracking breaks</h2>
+<p>Ask the user, or look in change logs, for anything shipped around the start of the change:</p>
+<ul><li>Site release, new theme, new checkout, new single-page app routing.</li><li>Tag manager container published.</li><li>Consent banner added or changed.</li><li>Domain, subdomain or redirect changes; a move to a new URL structure.</li><li>Analytics settings changed: filters, data streams, referral exclusions.</li></ul>
+<p>Then test the site now: open key pages in a private window, watch the network panel, and confirm the page view and key events still send. A count falling to near zero on one day is almost always a tag that stopped firing.</p>
+<h2 id="rule-out-bots-and-junk">Rule out bots and junk</h2>
+<p>Spikes are often not people. Signs:</p>
+<ul><li>Traffic from one country, one city or one network that was small before.</li><li>Very short or zero engagement time, one page per session, a single screen resolution.</li><li>Referrals from sites the business does not recognise.</li><li>Form submissions with nonsense or repeated data.</li></ul>
+<p>If it looks like bots, report the size and pattern. Filtering or blocking is a change to settings or the site, so it waits for the user's OK.</p>
+<h2 id="narrow-it-down">Narrow it down</h2>
+<p>Split the metric one dimension at a time and find where the change sits:</p>
+<pre><code class="language-text">dimension         question
+channel           did one channel cause most of the change?
+landing page      is it one page or section?
+device / browser  only mobile? only one browser or app's in-app browser?
+country           one market?
+new vs returning  are new visitors missing, or regulars?
+campaign          did a campaign end, run out of budget or get paused?</code></pre>
+<p>Compute each segment's share of the total change, not only its own percentage change. A segment that fell 80% but was 2% of traffic does not explain a 30% drop.</p>
+<h2 id="common-causes-by-channel">Common causes by channel</h2>
+<ul><li><strong>Paid:</strong> budget ran out, campaign ended, payment method failed, ads rejected, a bid or targeting change. Ask the user to check the ad account status.</li><li><strong>Organic search:</strong> pages removed or redirected, a robots or noindex change, a site speed problem, or a search engine update. Check the search engine's own webmaster console for coverage errors and manual actions, and its public announcements for dated updates. Do not attribute a drop to an update without a date that matches.</li><li><strong>Email:</strong> a send that did not go out, a list change, deliverability problems.</li><li><strong>Referral:</strong> a big partner link removed or a news mention ended.</li><li><strong>Direct:</strong> often a symptom of lost UTMs or click IDs, not a channel of its own. A rise in direct alongside a fall in another channel points to a tagging or redirect problem.</li></ul>
+<h2 id="incident-note">Incident note</h2>
+<p>When the cause is found, write a short note the team can keep:</p>
+<pre><code class="language-text">What changed:   sessions from paid social fell ~45% from &lt;date&gt;
+Impact:         &lt;metric and size&gt;, &lt;dates&gt;
+Cause:          redirect on new landing pages dropped query strings, so UTMs were lost
+Evidence:       paid clicks steady in the platform; direct traffic rose by a similar amount
+Fix:            &lt;what was changed, by whom, when&gt; (pending user approval if not done)
+Data note:      reports for &lt;dates&gt; under-count paid social; add an annotation
+Prevent:        add redirect check to the release checklist</code></pre>
+<h2 id="ask-before-acting">Ask before acting</h2>
+<p>Investigation is read-only. Pausing campaigns, editing tags, changing robots rules or blocking traffic all need the user's OK first. Add an annotation in the analytics tool only if the user agrees.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill traffic-anomaly-investigation</code></pre><p>Or copy the <code>skills/traffic-anomaly-investigation</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#confirm-the-change-is-real">Confirm the change is real</a></li><li><a href="#rule-out-tracking-breaks">Rule out tracking breaks</a></li><li><a href="#rule-out-bots-and-junk">Rule out bots and junk</a></li><li><a href="#narrow-it-down">Narrow it down</a></li><li><a href="#common-causes-by-channel">Common causes by channel</a></li><li><a href="#incident-note">Incident note</a></li><li><a href="#ask-before-acting">Ask before acting</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../ad-conversion-tracking-setup/">Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</a></li><li><a href="../analytics-event-qa/">Analytics Event QA: Test That Tracking Fires Correctly</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../cohort-retention-analysis/">Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../data-discrepancy-reconciliation/">Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</a></li><li><a href="../funnel-analysis/">Conversion Funnel Analysis: Find Where Users Drop Off</a></li><li><a href="../incrementality-test-design/">Incrementality Testing: Holdout and Geo Lift Test Design</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../utm-link-builder/">UTM Link Builder and UTM Naming Convention</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

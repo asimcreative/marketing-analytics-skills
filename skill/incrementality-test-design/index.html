@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incrementality Testing: Holdout and Geo Lift Test Design: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Designs a holdout, geo or on/off test that measures how many extra conversions a channel or campaign really causes, with a written hypothesis, control group,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/incrementality-test-design/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="Incrementality Testing: Holdout and Geo Lift Test Design: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Designs a holdout, geo or on/off test that measures how many extra conversions a channel or campaign really causes, with a written hypothesis, control group, test length, the smallest effect it can...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/incrementality-test-design/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Incrementality Testing: Holdout and Geo Lift Test Design","name":"Incrementality Testing: Holdout and Geo Lift Test Design","description":"Designs a holdout, geo or on/off test that measures how many extra conversions a channel or campaign really causes, with a written hypothesis, control group, test length, the smallest effect it can detect, and a readout that turns lift into cost per incremental conversion. Use when someone asks \"is this channel actually working\", \"incrementality test\", \"lift test\", \"holdout group\", \"geo test\", \"conversion lift study\", \"would we get these sales anyway\", or wants proof before raising or cutting ad spend.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/incrementality-test-design/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"incrementality test design, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/incrementality-test-design/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"Incrementality Testing: Holdout and Geo Lift Test Design","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/incrementality-test-design/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / Incrementality Testing: Holdout and Geo Lift Test Design</nav>
+<h1>Incrementality Testing: Holdout and Geo Lift Test Design</h1>
+<p>Designs a holdout, geo or on/off test that measures how many extra conversions a channel or campaign really causes, with a written hypothesis, control group, test length, the smallest effect it can detect, and a readout that turns lift into cost per incremental conversion. Use when someone asks &quot;is this channel actually working&quot;, &quot;incrementality test&quot;, &quot;lift test&quot;, &quot;holdout group&quot;, &quot;geo test&quot;, &quot;conversion lift study&quot;, &quot;would we get these sales anyway&quot;, or wants proof before raising or cutting ad spend.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/incrementality-test-design/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Incrementality is the difference between what happened with a marketing activity and what would have happened without it. Attribution cannot measure that; a controlled test can. This skill plans a test that a sceptical finance lead would accept, and is honest when the user's volume is too small for any test to give a clear answer.</p>
+<h2 id="the-question-in-one-sentence">The question in one sentence</h2>
+<p>Write it before anything else, with the user:</p>
+<blockquote><p>&quot;If we pause &lt;channel or campaign&gt; for &lt;group&gt; during &lt;period&gt;, how many fewer &lt;conversions&gt; do we get, compared with a similar group where it keeps running?&quot;</p></blockquote>
+<p>If the user cannot name the conversion, the group and the period, the test is not ready.</p>
+<h2 id="choose-the-design">Choose the design</h2>
+<ul><li><strong>User-level holdout.</strong> A random share of the audience is kept from seeing the activity: an email list, a retargeting audience, push notifications. Best when the platform supports a true random holdout. Check that the held-out people really receive nothing, including from other campaigns that target the same list.</li><li><strong>Geo test.</strong> Regions are split into test and control; the activity runs only in test regions. Works for broad media where users cannot be split. Regions must be similar in past trends, and sales must be measurable by region. People travel and see ads across borders, which shrinks the measured effect.</li><li><strong>On/off over time.</strong> The activity is paused for a period and compared with before and after. The weakest design, because seasonality, news and other campaigns change at the same time. Use only when nothing else is possible, and say so in the readout.</li><li><strong>Platform lift studies.</strong> Some ad platforms offer built-in lift measurement. They can be useful, but they are run and reported by the seller of the ads. Ask the user to read the method and treat the result as one input.</li></ul>
+<h2 id="size-and-length">Size and length</h2>
+<p>A test that is too small will say &quot;no clear effect&quot; whatever the truth is. Before launch, estimate what it can detect.</p>
+<p>Collect from the user: the conversions per week in the groups, how much that number moves week to week, and the smallest lift they would act on. Then reason with them:</p>
+<ul><li>The control group must be large enough that its own weekly noise is smaller than the effect they care about. If weekly conversions in a region jump around by 20% on their own, a 5% lift will not show in a short test.</li><li>Longer tests reduce noise but add risk of outside events. Let the length come from the size estimate and the purchase delay, not from habit, and cover full weeks so weekday patterns balance.</li><li>For user-level tests, a standard sample size calculation for two proportions applies. Use a trusted calculator or a statistics library and show the inputs. Do not invent a sample size.</li><li>Include the delay between exposure and conversion. If people take ten days to buy, a two-week test sees little.</li></ul>
+<p>If the numbers show the test cannot detect the effect the user cares about, say so. Options: test a bigger change (full pause instead of a 20% cut), pool more regions, run longer, or accept that this channel cannot be measured this way right now.</p>
+<h2 id="plan-sheet">Plan sheet</h2>
+<pre><code class="language-text">Hypothesis:        Pausing retargeting for a random 20% of site visitors reduces purchases by at least X%.
+Design:            user-level holdout, random assignment by the ad platform audience split
+Primary metric:    purchases per person in 21 days, from the order database (not the ad platform)
+Guardrail metrics: revenue per person, unsubscribe rate
+Groups:            80% exposed, 20% held out
+Start / end:       &lt;dates&gt;, full weeks
+Minimum effect:    the smallest lift that changes the budget decision: &lt;agreed with user&gt;
+Readout:           difference in purchases per person, with an interval, and cost per extra purchase
+Stop rules:        stop early only for a broken setup, not because results look good or bad
+Owner:             &lt;name&gt;</code></pre>
+<h2 id="traps-that-ruin-tests">Traps that ruin tests</h2>
+<ul><li><strong>Peeking and stopping when it looks good.</strong> Decide the length first and keep it.</li><li><strong>Contaminated control.</strong> Other campaigns, sales teams or partners still reach the control group.</li><li><strong>Measuring with the platform's attributed conversions.</strong> Use an outcome both groups share, from a source outside the platform.</li><li><strong>Changing the creative or budget mid-test.</strong></li><li><strong>Testing during an unusual period</strong> such as a major sale, a product launch or a price change, unless that is the subject.</li></ul>
+<h2 id="reading-the-result">Reading the result</h2>
+<p>Report the measured difference with its uncertainty range, not only a single number. Convert it into cost per incremental conversion: spend in the test group divided by the extra conversions. Compare that with the cost per conversion the platform reports; the gap shows how much the platform was crediting sales that would have happened anyway.</p>
+<pre><code class="language-text">Hypothetical readout
+exposed group     80,000 people   purchase rate 2.5%
+held-out group    20,000 people   purchase rate 2.2%
+lift              0.3 points per person
+extra purchases   0.003 x 80,000 = 240 in the exposed group
+spend             12,000 in the exposed group
+cost per incremental purchase   12,000 / 240 = 50
+platform-reported conversions   900, so platform cost per conversion = 12,000 / 900 ≈ 13.3
+share of reported conversions that were incremental   240 / 900 ≈ 27%
+95% interval for extra purchases   about 56 to 424, so cost per incremental purchase is roughly 28 to 214</code></pre>
+<p>The interval matters as much as the point: here the channel clearly adds sales, but the true cost per extra purchase could be anywhere from about 28 to over 200. Recompute every figure with a statistics library on the real counts before reporting. If the range includes zero, say &quot;we could not show an effect at this size&quot;, not &quot;the channel does nothing&quot;.</p>
+<h2 id="ask-before-acting">Ask before acting</h2>
+<p>Pausing a channel, splitting audiences and changing budgets cost money and can lose sales. The agent writes the plan and the readout. It changes no campaign, audience or budget without the user's explicit OK, and suggests the user tell the people whose numbers will move during the test.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill incrementality-test-design</code></pre><p>Or copy the <code>skills/incrementality-test-design</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#the-question-in-one-sentence">The question in one sentence</a></li><li><a href="#choose-the-design">Choose the design</a></li><li><a href="#size-and-length">Size and length</a></li><li><a href="#plan-sheet">Plan sheet</a></li><li><a href="#traps-that-ruin-tests">Traps that ruin tests</a></li><li><a href="#reading-the-result">Reading the result</a></li><li><a href="#ask-before-acting">Ask before acting</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../ad-conversion-tracking-setup/">Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</a></li><li><a href="../analytics-event-qa/">Analytics Event QA: Test That Tracking Fires Correctly</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../cohort-retention-analysis/">Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../data-discrepancy-reconciliation/">Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</a></li><li><a href="../funnel-analysis/">Conversion Funnel Analysis: Find Where Users Drop Off</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../traffic-anomaly-investigation/">Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</a></li><li><a href="../utm-link-builder/">UTM Link Builder and UTM Naming Convention</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

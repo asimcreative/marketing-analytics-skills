@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Plans which conversions an ad account should count and optimise for, how each is sent (browser pixel or tag, server-side conversions API, offline CRM...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/ad-conversion-tracking-setup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Plans which conversions an ad account should count and optimise for, how each is sent (browser pixel or tag, server-side conversions API, offline CRM import), how browser and server duplicates are...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/ad-conversion-tracking-setup/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication","name":"Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication","description":"Plans which conversions an ad account should count and optimise for, how each is sent (browser pixel or tag, server-side conversions API, offline CRM import), how browser and server duplicates are removed with a shared event ID, and what value each carries, so bidding learns from real outcomes. Use when someone asks \"set up conversion tracking\", \"which conversion should we optimise for\", \"conversions API setup\", \"offline conversion import\", \"ads report more conversions than we have\", \"duplicate conversions\", \"pixel and server events double counting\", or is launching a new ad account.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/ad-conversion-tracking-setup/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"ad conversion tracking setup, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/ad-conversion-tracking-setup/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/ad-conversion-tracking-setup/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</nav>
+<h1>Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</h1>
+<p>Plans which conversions an ad account should count and optimise for, how each is sent (browser pixel or tag, server-side conversions API, offline CRM import), how browser and server duplicates are removed with a shared event ID, and what value each carries, so bidding learns from real outcomes. Use when someone asks &quot;set up conversion tracking&quot;, &quot;which conversion should we optimise for&quot;, &quot;conversions API setup&quot;, &quot;offline conversion import&quot;, &quot;ads report more conversions than we have&quot;, &quot;duplicate conversions&quot;, &quot;pixel and server events double counting&quot;, or is launching a new ad account.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/ad-conversion-tracking-setup/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Ad platforms bid toward whatever the account calls a conversion. If that is a page view, the platform finds people who view pages. If it counts each purchase twice, the platform thinks every campaign works twice as well as it does. This skill chooses the right conversions, plans how each is sent and deduplicated, and checks the result against the business's own records.</p>
+<h2 id="choose-what-counts">Choose what counts</h2>
+<p>Ask the user what a valuable outcome is for the business, then sort candidate conversions into three groups:</p>
+<ul><li><strong>Primary:</strong> the outcome the account should optimise for. Usually one, sometimes two: purchase, qualified lead, trial that became paid.</li><li><strong>Secondary:</strong> useful signals reported but not used for bidding: add to cart, form started, video watched.</li><li><strong>Not tracked in the ad account:</strong> internal or noisy events that would confuse bidding.</li></ul>
+<p>Trade-off to explain: the most valuable outcome (a closed deal) may be rare and slow, giving the platform too little data to learn from. A nearer step (a qualified lead) gives more volume. Many platforms publish guidance on the minimum conversions per week they need for automated bidding; ask the user to check the current guidance for their platform rather than quoting a number.</p>
+<h2 id="how-each-conversion-is-sent">How each conversion is sent</h2>
+<ul><li><strong>Browser tag or pixel.</strong> Easy, but loses data to blockers, consent refusals and browser privacy limits.</li><li><strong>Server-side event.</strong> The business's server sends the event to the platform's API. More complete and harder to block, but needs developer work and must still respect consent.</li><li><strong>Offline or CRM import.</strong> For outcomes that happen later (a sales call, a signed contract), upload them with the click ID captured at the first visit, or with other matching keys the platform supports.</li></ul>
+<p>Many setups use browser and server together. That is where duplicates come from.</p>
+<h2 id="deduplication">Deduplication</h2>
+<p>When the same conversion arrives from browser and server, the platform needs a shared key to count it once. Typically this is an event ID or transaction ID sent with both, plus the same event name. Plan:</p>
+<ol><li>Generate one ID per real conversion (the order number works well) at the moment it happens.</li><li>Send it in the browser event and the server event.</li><li>Confirm in the platform's event diagnostics that duplicates are being merged.</li></ol>
+<p>Without this, reported conversions can be close to double.</p>
+<h2 id="values">Values</h2>
+<p>Send a value with each primary conversion if the business optimises for revenue or profit. Decide:</p>
+<ul><li>Gross order value, value after discounts, or margin. Margin is best for decisions but may be sensitive; the user decides what to share with an ad platform.</li><li>Currency code on every event.</li><li>The unit. Most ad platforms expect the value in normal currency units (49.90), not in cents (4990). A value sent in cents makes revenue and ROAS look 100 times larger, and value-based bidding then chases the wrong orders. Check the current event reference for each platform.</li><li>For leads, an agreed estimated value per lead stage, written in the KPI sheet and reviewed when close rates change.</li></ul>
+<h2 id="capture-identifiers-at-the-first-visit">Capture identifiers at the first visit</h2>
+<p>For offline imports, the click ID from the landing URL must be stored with the lead or order. Plan where it is saved (a hidden form field, a first-party cookie, the CRM record) and how long it is kept. Check the platform's current limit on how old a click may be at upload.</p>
+<p>Matching with hashed emails or phone numbers is possible on some platforms. It needs a clear basis in the privacy policy and the user's consent setup. Flag it for the privacy owner; do not set it up by default.</p>
+<h2 id="settings-to-confirm-in-the-account">Settings to confirm in the account</h2>
+<ul><li>The conversion window and whether view-through conversions are counted.</li><li>Whether each conversion counts every occurrence or one per click (one per click is usual for leads, every occurrence for purchases).</li><li>Which conversions are marked primary for bidding.</li><li>The attribution model the platform uses for its own reporting.</li></ul>
+<p>Names and locations of these settings differ by platform and change. Read the current help pages for the user's platform.</p>
+<h2 id="check-against-reality">Check against reality</h2>
+<p>Before trusting live data, send test events with the platform's test or debug mode and confirm they appear with the right name, value, currency and event ID, then make sure test conversions are not counted in reporting. After a week, compare primary conversions in each ad account with the business's own count for the same period (orders, qualified leads in the CRM). Expect the platforms to report somewhat differently because of windows and attribution. Investigate if a platform reports more conversions than the business had in total, or if the gap jumps after a change.</p>
+<h2 id="ask-before-acting">Ask before acting</h2>
+<p>Changing primary conversions can restart the bidding system's learning on many platforms and shift spend sharply for days. The agent writes the plan, the event specification and the checks. It does not create, edit or remove conversions, upload customer data, or change bidding without the user's explicit OK.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill ad-conversion-tracking-setup</code></pre><p>Or copy the <code>skills/ad-conversion-tracking-setup</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#choose-what-counts">Choose what counts</a></li><li><a href="#how-each-conversion-is-sent">How each conversion is sent</a></li><li><a href="#deduplication">Deduplication</a></li><li><a href="#values">Values</a></li><li><a href="#capture-identifiers-at-the-first-visit">Capture identifiers at the first visit</a></li><li><a href="#settings-to-confirm-in-the-account">Settings to confirm in the account</a></li><li><a href="#check-against-reality">Check against reality</a></li><li><a href="#ask-before-acting">Ask before acting</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../analytics-event-qa/">Analytics Event QA: Test That Tracking Fires Correctly</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../cohort-retention-analysis/">Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../data-discrepancy-reconciliation/">Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</a></li><li><a href="../funnel-analysis/">Conversion Funnel Analysis: Find Where Users Drop Off</a></li><li><a href="../incrementality-test-design/">Incrementality Testing: Holdout and Geo Lift Test Design</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../traffic-anomaly-investigation/">Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</a></li><li><a href="../utm-link-builder/">UTM Link Builder and UTM Naming Convention</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

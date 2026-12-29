@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM Link Builder and UTM Naming Convention: free agent skill | Marketing Analytics Skills</title>
+<meta name="description" content="Builds campaign tracking links with UTM parameters from a written naming convention, matches utm_medium and utm_source to the analytics tool's channel rules,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/marketing-analytics-skills/skill/utm-link-builder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marketing Analytics Skills">
+<meta property="og:title" content="UTM Link Builder and UTM Naming Convention: free agent skill | Marketing Analytics Skills">
+<meta property="og:description" content="Builds campaign tracking links with UTM parameters from a written naming convention, matches utm_medium and utm_source to the analytics tool's channel rules, checks links for the mistakes that split...">
+<meta property="og:url" content="https://asimcreative.github.io/marketing-analytics-skills/skill/utm-link-builder/">
+<meta property="og:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Analytics Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/marketing-analytics-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e2a6b'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/marketing-analytics-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"UTM Link Builder and UTM Naming Convention","name":"UTM Link Builder and UTM Naming Convention","description":"Builds campaign tracking links with UTM parameters from a written naming convention, matches utm_medium and utm_source to the analytics tool's channel rules, checks links for the mistakes that split one campaign into many rows, and keeps a link register. Use when someone asks \"how do I tag this link\", \"UTM builder\", \"what should utm_medium be\", \"UTM naming convention\", \"our campaigns show up as direct, unassigned or (not set)\", \"UTM for QR codes\", or is launching an email, social, paid or partner campaign.","url":"https://asimcreative.github.io/marketing-analytics-skills/skill/utm-link-builder/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"utm link builder, marketing-analytics, web-analytics, google-analytics, utm, tracking-plan","isPartOf":{"@type":"CreativeWork","name":"Marketing Analytics Skills","url":"https://asimcreative.github.io/marketing-analytics-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/marketing-analytics-skills/skill/utm-link-builder/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Marketing Analytics Skills","item":"https://asimcreative.github.io/marketing-analytics-skills/"},{"@type":"ListItem","position":2,"name":"UTM Link Builder and UTM Naming Convention","item":"https://asimcreative.github.io/marketing-analytics-skills/skill/utm-link-builder/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Marketing Analytics Skills</a> / UTM Link Builder and UTM Naming Convention</nav>
+<h1>UTM Link Builder and UTM Naming Convention</h1>
+<p>Builds campaign tracking links with UTM parameters from a written naming convention, matches utm_medium and utm_source to the analytics tool's channel rules, checks links for the mistakes that split one campaign into many rows, and keeps a link register. Use when someone asks &quot;how do I tag this link&quot;, &quot;UTM builder&quot;, &quot;what should utm_medium be&quot;, &quot;UTM naming convention&quot;, &quot;our campaigns show up as direct, unassigned or (not set)&quot;, &quot;UTM for QR codes&quot;, or is launching an email, social, paid or partner campaign.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/marketing-analytics-skills/blob/main/skills/utm-link-builder/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>UTM parameters are labels added to a link so the analytics tool can tell which campaign sent a visit. They are only useful if everyone writes them the same way. &quot;Facebook&quot;, &quot;facebook&quot; and &quot;fb&quot; become three sources in most reports. This skill sets a convention, builds the links, and checks them before they go out.</p>
+<h2 id="the-parameters">The parameters</h2>
+<ul><li><code>utm_source</code>: who sent the visit. A site, publisher or list: <code>newsletter</code>, <code>linkedin</code>, <code>partner_acme</code>.</li><li><code>utm_medium</code>: the kind of channel. <code>email</code>, <code>social</code>, <code>paid_social</code>, <code>cpc</code>, <code>display</code>, <code>affiliate</code>, <code>referral</code>, <code>sms</code>.</li><li><code>utm_campaign</code>: the campaign name, shared across all links in one effort: <code>2026_q3_summer_sale</code>.</li><li><code>utm_content</code>: which link or creative inside the campaign: <code>header_button</code>, <code>video_a</code>.</li><li><code>utm_term</code>: the keyword for search ads; often filled automatically by the ad platform.</li><li><code>utm_id</code>: an optional campaign ID that some tools use to join cost data.</li></ul>
+<p>Some analytics tools read more parameters than these. Check the tool's current documentation before adding them.</p>
+<h2 id="medium-values-decide-the-channel">Medium values decide the channel</h2>
+<p>Many analytics tools put a visit into a channel group (Email, Paid Social, Organic Social and so on) by matching <code>utm_medium</code> and <code>utm_source</code> against rules. If the medium is something the rules do not know, such as <code>newsletter_blast</code>, the visit lands in an &quot;unassigned&quot; or &quot;other&quot; bucket. Before choosing medium values:</p>
+<ol><li>Ask which analytics tool the user has.</li><li>Open that tool's current default channel definitions, or the user's custom channel group if they have one.</li><li>Pick medium values that match those rules exactly.</li><li>Check the source rules too. In some tools a paid medium only lands in a channel such as Paid Social or Paid Search when the source is also a name the tool recognises as a social site or search engine. <code>utm_source=fb_ads</code> may not match where <code>facebook</code> does.</li></ol>
+<p>QR codes are a common trap. &quot;qr&quot; describes the link format, not the channel, and default channel rules usually do not know it. Use the medium of where the code is seen if the tool has one, or add a custom channel rule for print, and record the placement in <code>utm_content</code> (for example <code>qr_flyer_a</code>).</p>
+<p>Write the allowed list into the convention and do not let anyone invent new mediums without updating it.</p>
+<h2 id="convention-template">Convention template</h2>
+<p>Agree this with the user and save it where the whole team can find it.</p>
+<pre><code class="language-text">Case: all lowercase
+Separator: underscore inside values, never spaces
+Allowed utm_medium: email, social, paid_social, cpc, display, affiliate, referral, sms (checked against our channel rules on &lt;date&gt;)
+utm_source: platform or partner name from the source list (no abbreviations)
+utm_campaign: yyyy_qN_short_name   e.g. 2026_q3_summer_sale
+utm_content: placement_variant     e.g. hero_button_a
+Owner of this list: &lt;name&gt;</code></pre>
+<h2 id="building-a-link">Building a link</h2>
+<p>Start from the final landing URL, not a redirect. Then add the parameters.</p>
+<pre><code class="language-text">Base:   https://example.com/pricing
+Link:   https://example.com/pricing?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=2026_q3_summer_sale&amp;utm_content=hero_button</code></pre>
+<p>Rules while building:</p>
+<ul><li>If the base URL already has a <code>?</code>, join with <code>&amp;</code>, not a second <code>?</code>.</li><li>If the URL has a <code>#fragment</code>, the query string must come before the <code>#</code>. Anything after <code>#</code> is not sent to the server, and many tools will not read UTMs placed there.</li><li>Encode special characters. A space becomes <code>%20</code>; an <code>&amp;</code> inside a value breaks the link. Better to avoid them by the convention.</li><li>Do not add UTMs to links between pages of the user's own site. In some tools internal UTMs start a new session; in others they replace the source of the visit. Either way the real source is lost. Use an event or a property to track internal promotions instead.</li><li>Paid platforms that add their own click ID can also take UTMs. Ask whether the ad account already appends parameters through a template, so they are not set twice.</li></ul>
+<h2 id="checks-before-sending">Checks before sending</h2>
+<p>Run every link through this list:</p>
+<ul><li>It opens the right page, with a 200 response, on mobile and desktop.</li><li>The page keeps the parameters after any redirect. Some redirects drop the query string; test by opening the link and reading the address bar after it loads.</li><li>All values are lowercase and in the allowed lists.</li><li><code>utm_campaign</code> is the same string across every link in the campaign.</li><li>No personal data in any value. An email address in <code>utm_content</code> leaks into analytics and sometimes to third parties.</li><li>Shortened links (for print, SMS or social) point to the full tagged URL. Record both.</li></ul>
+<h2 id="link-register">Link register</h2>
+<p>Keep one sheet with a row per link: date, owner, campaign, source, medium, content, full URL, short URL, where it was placed. It lets the team trace a strange row in a report back to a real post or email, and it stops two people creating different links for the same placement.</p>
+<h2 id="fixing-old-messy-data">Fixing old messy data</h2>
+<p>When the user's reports are already split by inconsistent tags, do not rewrite history in the analytics tool without their OK. Offer a mapping table (raw value to clean value) they can apply in their reporting layer or spreadsheet, then enforce the convention from today. Note the date the convention began in the report so readers know why rows change.</p>
+<h2 id="output">Output</h2>
+<p>Give the user the convention, the built links in a table, the result of each check, and anything that failed. The agent never publishes posts, sends email or edits ad settings with these links; it hands them over for the user to place.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/marketing-analytics-skills --skill utm-link-builder</code></pre><p>Or copy the <code>skills/utm-link-builder</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#the-parameters">The parameters</a></li><li><a href="#medium-values-decide-the-channel">Medium values decide the channel</a></li><li><a href="#convention-template">Convention template</a></li><li><a href="#building-a-link">Building a link</a></li><li><a href="#checks-before-sending">Checks before sending</a></li><li><a href="#link-register">Link register</a></li><li><a href="#fixing-old-messy-data">Fixing old messy data</a></li><li><a href="#output">Output</a></li></ul></div>
+<div class="box"><h2>More Marketing Analytics Skills</h2><ul><li><a href="../ab-test-readout/">A/B Test Results: Significance Check and Ship Decision</a></li><li><a href="../ad-conversion-tracking-setup/">Ad Conversion Tracking Setup: Pixel, Server Events and Deduplication</a></li><li><a href="../analytics-event-qa/">Analytics Event QA: Test That Tracking Fires Correctly</a></li><li><a href="../attribution-model-explainer/">Marketing Attribution Models Explained: Last Click, First Click and Data-Driven</a></li><li><a href="../campaign-performance-report/">Marketing Campaign Performance Report: Monthly Report and Campaign Recap</a></li><li><a href="../cohort-retention-analysis/">Cohort Retention Analysis by Acquisition Channel: Repeat Rate, LTV and Payback</a></li><li><a href="../consent-aware-tracking/">Cookie Consent Tracking Check: Do Analytics and Ad Tags Respect the Banner</a></li><li><a href="../data-discrepancy-reconciliation/">Why Marketing Numbers Do Not Match: Reconcile Ads, Analytics and Orders</a></li><li><a href="../funnel-analysis/">Conversion Funnel Analysis: Find Where Users Drop Off</a></li><li><a href="../incrementality-test-design/">Incrementality Testing: Holdout and Geo Lift Test Design</a></li><li><a href="../kpi-definition-sheet/">Marketing KPI Definitions: CAC, ROAS, ROI, LTV and Payback Formulas</a></li><li><a href="../marketing-dashboard-design/">Marketing Dashboard Design: KPIs, Layout and Charts People Actually Read</a></li><li><a href="../marketing-mix-model-review/">Marketing Mix Modeling (MMM): Readiness Check and Results Review</a></li><li><a href="../self-reported-attribution/">Self-Reported Attribution: The &quot;How Did You Hear About Us&quot; Question</a></li><li><a href="../tracking-plan-writer/">Tracking Plan Template and Event Naming Convention</a></li><li><a href="../traffic-anomaly-investigation/">Traffic Drop Investigation: Why Did Traffic, Leads or Conversions Fall</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

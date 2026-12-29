@@ -1,0 +1,16 @@
+{
+  "name": "marketing-analytics-skills",
+  "description": "Marketing analytics, from UTM links and tracking plans to attribution, A/B tests and dashboards people read. 17 skills.",
+  "owner": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "plugins": [
+    {
+      "name": "marketing-analytics-skills",
+      "source": "./",
+      "description": "Marketing analytics, from UTM links and tracking plans to attribution, A/B tests and dashboards people read. 17 skills.",
+      "category": "productivity"
+    }
+  ]
+}
